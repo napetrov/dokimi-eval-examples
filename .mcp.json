@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "catalog": {"command": "catalog", "args": ["mcp"]}
+  }
+}
