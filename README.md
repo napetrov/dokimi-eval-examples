@@ -84,7 +84,7 @@ cd "$DOKIMI"
   -o "$CONTENT/results/skill-questions.json"
 
 "$DOKIMI_PY" cli.py catalog trigger-probe --catalog "$CONTENT/.agent-eval/skills" \
-  --trigger-set "$CONTENT/questions/routing.json" --model "$MODEL" --reps 3 \
+  --trigger-set "$CONTENT/questions/routing.json" --model "$MODEL" --reps 3 --sealed \
   --out "$CONTENT/results/trigger-probe.json"
 ```
 

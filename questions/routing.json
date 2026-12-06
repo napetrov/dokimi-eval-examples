@@ -2,7 +2,7 @@
   "queries": [
     {"text": "Get the SHA-256 for vector-tools on the beta channel", "expected_skill": "catalog-lookup"},
     {"text": "Show me the stable vector-tools release using MCP", "expected_skill": "catalog-lookup"},
-    {"text": "Add an index to this SQLite table", "expected_skill": null},
-    {"text": "Summarize the system journal from yesterday", "expected_skill": null}
+    {"text": "What does a covering index do in SQLite?", "expected_skill": null},
+    {"text": "How do I parse an RFC 3339 timestamp in Python?", "expected_skill": null}
   ]
 }
