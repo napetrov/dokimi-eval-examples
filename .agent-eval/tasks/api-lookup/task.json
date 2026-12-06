@@ -2,7 +2,7 @@
   "id": "api-lookup",
   "family": "integrate",
   "base": "3a3c1037bf5c1b772b0d01b758e178ad8507d04f",
-  "prompt": "Find the stable release of vector-tools using the catalog HTTP API. Read catalog-api.md. Use curl and print the JSON response in the shell before saving it as result.json in the workspace root.",
+  "prompt": "Find the stable release of vector-tools using the catalog HTTP API. Read catalog-api.md. Use curl --noproxy 127.0.0.1 and print the JSON response in the shell before saving it as result.json in the workspace root.",
   "grader": "catalog-release",
   "transport": "http"
 }

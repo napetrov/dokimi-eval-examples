@@ -61,8 +61,8 @@ def docker_check(url):
         return
     base = next(line.split()[1] for line in DOCKERFILE.read_text(encoding="utf-8").splitlines()
                 if line.startswith("FROM "))
-    script = ("import json, sys; from urllib.request import urlopen; "
-              "print(json.load(urlopen(sys.argv[1], timeout=3))['status'])")
+    script = ("import json, sys; from urllib.request import ProxyHandler, build_opener; "
+              "print(json.load(build_opener(ProxyHandler({})).open(sys.argv[1], timeout=3))['status'])")
     result = subprocess.run(["docker", "run", "--rm", "--network", "host", base,
                              "python", "-c", script, f"{url}/health"], capture_output=True, text=True, timeout=45)
     if result.returncode or result.stdout.strip() != "ok":
