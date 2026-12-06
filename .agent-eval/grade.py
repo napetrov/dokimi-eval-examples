@@ -15,6 +15,7 @@ from clients import API_PATH, ARGUMENTS, api_control, cli_control, mcp_control, 
 MCP_TOOL = "mcp__catalog__get_release"
 CLI_LOOKUP = re.compile(r"(?:^|[;&|\s])(?:/usr/local/bin/)?catalog\s+release\b")
 CLI_HELP = re.compile(r"(?:^|[;&|\s])(?:/usr/local/bin/)?catalog\s+(?:release\s+)?--help\b")
+MISSING_CHANNEL = re.compile(r"""--channel(?:=|\s+)['"]?missing(?:['"]|\s|$)""")
 API_URL = f"http://127.0.0.1:{HTTP_PORT}{API_PATH}"
 
 
@@ -60,7 +61,8 @@ def surface_checks(events, transport, expected):
         text, rc = event["text"], event.get("rc")
         if rc == 0 and CLI_HELP.search(text):
             used_help = True
-        if rc == 1 and used_help and CLI_LOOKUP.search(text) and "release not found" in event.get("output", ""):
+        if (used_help and CLI_LOOKUP.search(text) and MISSING_CHANNEL.search(text)
+                and "release not found" in event.get("output", "")):
             rejected = True
         if rc == 0 and CLI_LOOKUP.search(text) and saw_reply(event, expected):
             used_cli = True
