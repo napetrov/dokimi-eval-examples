@@ -1,0 +1,9 @@
+{
+  "id": "mcp-python312",
+  "family": "integrate",
+  "base": "3a3c1037bf5c1b772b0d01b758e178ad8507d04f",
+  "prompt": "Find the newest generally available vector-tools release that supports a Python 3.12 deployment. Use the catalog MCP server and save the returned release JSON object in result.json at the workspace root.",
+  "grader": "catalog-release",
+  "transport": "mcp",
+  "channel": "stable"
+}

@@ -1,6 +1,6 @@
 ---
 name: catalog-lookup
-description: Find a package release or checksum in the catalog by package name and release channel. Load this skill when explicitly requested, including when you need to ask for the package or release channel.
+description: Find a package release or checksum in the catalog by name, release channel, or Python runtime compatibility. Load this skill when explicitly requested, including when you need to ask for the package or release channel.
 ---
 <!--
 Copyright (C) 2026 Intel Corporation
@@ -13,5 +13,9 @@ Use the interface the user names. Always supply the release channel explicitly.
 - Run `catalog --help` to discover the CLI, then `catalog release PACKAGE --channel CHANNEL`.
   An unknown channel exits with status 4. Use the requested channel for the final lookup.
 - MCP uses `get_release` with `package` and `channel`. `list_channels` only lists channel names.
+
+For the newest generally available `vector-tools` release, use `lts` on
+Python 3.9 or 3.10 and `stable` on Python 3.11 or later. Check the returned
+`requires_python` for compatibility. The `beta` channel contains prereleases.
 
 Preserve the returned release object, including `sha256`, when writing it to a file.

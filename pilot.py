@@ -51,6 +51,7 @@ def catalog_checks(url, checks):
         check(checks, "http", lambda: require_release(api_control(url), "http"))
     check(checks, "cli", lambda: require_release(cli_control()[0], "cli"))
     check(checks, "mcp", lambda: require_release(mcp_control(), "mcp"))
+    check(checks, "mcp_lts", lambda: require_release(mcp_control("lts"), "mcp", "lts"))
 
 
 def docker_check(url):
@@ -96,6 +97,9 @@ def run_batch(args, dokimi, source, output):
     tasks, arms = SURFACES, ["guidance:raw", "guidance:raw+skill:skills/catalog-lookup"]
     if args.mcp_patch:
         tasks, arms = ("mcp-onboarding",), ["guidance:raw", f"patch:{ROOT / '.agent-eval/install-mcp.diff'}"]
+    elif args.skill_study:
+        tasks = ("mcp-python310", "mcp-python312")
+        arms.append(f"patch:{ROOT / '.agent-eval/require-catalog-skill.diff'}+skill:skills/catalog-lookup")
     command = [*dokimi, "repo", "run", source, "--manifest", MANIFEST, "--name", "catalog",
                "--out-dir", str(output), "--model", args.model, "--bin", args.harness,
                "--agent-network", "host", "--tools", "all", "--delegation", "none", "--reps", str(args.reps),
@@ -118,7 +122,9 @@ def main():
     parser.add_argument("--harness", help="path to the Claude Code executable")
     parser.add_argument("--reps", type=int, default=1)
     parser.add_argument("--max-usd", type=float, default=2.0)
-    parser.add_argument("--mcp-patch", action="store_true", help="compare MCP absent against the install patch")
+    experiment = parser.add_mutually_exclusive_group()
+    experiment.add_argument("--mcp-patch", action="store_true", help="compare MCP absent against the install patch")
+    experiment.add_argument("--skill-study", action="store_true", help="compare native skill use on Python compatibility tasks")
     args = parser.parse_args()
     if args.mode == "run" and not (args.model and args.harness):
         parser.error("run requires --model and --harness")

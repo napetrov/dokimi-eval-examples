@@ -7,7 +7,8 @@ SPDX-License-Identifier: Apache-2.0
 
 The suite asks an agent to look up the stable `vector-tools` release. HTTP,
 CLI and stdio MCP expose the same version and checksum from one pinned data
-file. The grader checks `result.json` and evidence from the named interface.
+file. The skill study also uses the Python compatibility field in catalog
+releases. The grader checks `result.json` and evidence from the named interface.
 
 | Eval | Evidence |
 |---|---|
@@ -71,6 +72,14 @@ Add `--mcp-patch` to the run command and choose a fresh output directory to
 compare the same MCP task with the server absent and with `install-mcp.diff`
 applied. The patch adds `.mcp.json`; look for `uptake.mcp_calls` in the cell
 result.
+
+Add `--skill-study --reps 2` and use a fresh output directory to compare three
+arms on Python 3.10 and 3.12 deployments. The skill is absent in the baseline,
+available for automatic selection in the second arm, and required by a
+`CLAUDE.md` instruction in the third. Each arm can inspect compatibility
+directly in the MCP release results. Compare the task pass rate and skill
+invocations in `repo report`. Count successful catalog calls in each cell's
+`events.jsonl` using the `mcp__catalog__` prefix and `rc` 0.
 
 ## Run the custom and skill examples
 

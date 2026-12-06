@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, "/opt/catalog")
 from catalog import CHANNEL, HTTP_PORT, PACKAGE, lookup, running_http
-from clients import API_PATH, ARGUMENTS, api_control, cli_control, mcp_control, mcp_digest
+from clients import API_PATH, api_control, cli_control, mcp_arguments, mcp_control, mcp_digest
 
 MCP_TOOL = "mcp__catalog__get_release"
 CLI_LOOKUP = re.compile(r"(?:^|[;&|\s])(?:/usr/local/bin/)?catalog\s+release\b")
@@ -46,7 +46,8 @@ def surface_checks(events, transport, expected):
     allowed = [event for event in events if not event.get("denied")]
     if transport == "mcp":
         matching = [event for event in allowed if event.get("name") == MCP_TOOL]
-        answered = any(event.get("rc") == 0 and event.get("mcp_arguments_sha256") == mcp_digest(ARGUMENTS)
+        digest = mcp_digest(mcp_arguments(expected["channel"]))
+        answered = any(event.get("rc") == 0 and event.get("mcp_arguments_sha256") == digest
                        for event in matching)
         return {"called_expected_tool": bool(matching), "correct_mcp_call": answered}
 
@@ -72,7 +73,7 @@ def surface_checks(events, transport, expected):
 
 def grade(run_dir, task):
     transport = task["transport"]
-    expected = lookup(PACKAGE, CHANNEL, transport)
+    expected = lookup(PACKAGE, task.get("channel", CHANNEL), transport)
     trace = run_dir / "events.jsonl"
     events = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()] if trace.is_file() else []
     metrics = {"correct_result": read_result(run_dir / "workspace/result.json") == expected}
@@ -96,8 +97,10 @@ def oracle(run_dir, task):
         events = [command("catalog --help", 0), command(f"catalog release {PACKAGE} --channel missing", 1, error),
                   command(f"catalog release {PACKAGE} --channel {CHANNEL}", 0, json.dumps(result))]
     else:
-        result = mcp_control()
-        events = [{"kind": "tool", "name": MCP_TOOL, "rc": 0, "mcp_arguments_sha256": mcp_digest(ARGUMENTS)}]
+        channel = task.get("channel", CHANNEL)
+        result = mcp_control(channel)
+        events = [{"kind": "tool", "name": MCP_TOOL, "rc": 0,
+                   "mcp_arguments_sha256": mcp_digest(mcp_arguments(channel))}]
     write_json(run_dir / "workspace/result.json", result)
     (run_dir / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
 

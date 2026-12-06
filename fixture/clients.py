@@ -18,8 +18,11 @@ else:
     from catalog import CHANNEL, PACKAGE, lookup
 
 CATALOG = Path(__file__).with_name("catalog.py")
-ARGUMENTS = {"package": PACKAGE, "channel": CHANNEL}
 API_PATH = f"/v1/releases/{PACKAGE}?channel={CHANNEL}"
+
+
+def mcp_arguments(channel):
+    return {"package": PACKAGE, "channel": channel}
 
 
 def mcp_digest(arguments):
@@ -61,7 +64,7 @@ def cli_control():
     return json.loads(valid.stdout), invalid.stderr.strip()
 
 
-async def _mcp_control():
+async def _mcp_control(channel):
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
 
@@ -72,20 +75,23 @@ async def _mcp_control():
             tools = await session.list_tools()
             if {tool.name for tool in tools.tools} != {"get_release", "list_channels"}:
                 raise ValueError("catalog MCP tool inventory changed")
-            invalid = await session.call_tool("get_release", arguments={**ARGUMENTS, "channel": "missing"})
+            channels = await session.call_tool("list_channels")
+            if channels.isError or channel not in channels.structuredContent["result"]:
+                raise ValueError("catalog MCP did not advertise the required release channel")
+            invalid = await session.call_tool("get_release", arguments=mcp_arguments("missing"))
             if not invalid.isError:
                 raise ValueError("catalog MCP accepted the unknown channel")
-            valid = await session.call_tool("get_release", arguments=ARGUMENTS)
+            valid = await session.call_tool("get_release", arguments=mcp_arguments(channel))
             if valid.isError:
                 raise ValueError("catalog MCP lookup failed")
             return valid.structuredContent
 
 
-def mcp_control():
-    return asyncio.run(_mcp_control())
+def mcp_control(channel=CHANNEL):
+    return asyncio.run(_mcp_control(channel))
 
 
-def require_release(actual, transport):
-    expected = lookup(PACKAGE, CHANNEL, transport)
+def require_release(actual, transport, channel=CHANNEL):
+    expected = lookup(PACKAGE, channel, transport)
     if actual != expected:
         raise ValueError(f"{transport} returned a different release from the pinned fixture")

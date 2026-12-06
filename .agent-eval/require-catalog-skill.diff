@@ -1,0 +1,8 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -6,2 +6,4 @@
+ For HTTP tasks, see [catalog-api.md](catalog-api.md). The `catalog` executable
+ has built-in help for CLI tasks. Use the interface named in the task.
++
++For catalog release tasks, invoke `catalog-lookup` with the `Skill` tool before the lookup.

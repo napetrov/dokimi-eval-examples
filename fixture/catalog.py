@@ -19,9 +19,12 @@ HTTP_PORT = 18765
 DATA = Path(__file__).resolve().with_name("releases.json")
 
 
+def releases():
+    return json.loads(DATA.read_text(encoding="utf-8"))
+
+
 def lookup(package, channel, transport):
-    releases = json.loads(DATA.read_text(encoding="utf-8"))
-    return {"package": package, "channel": channel, **releases[package][channel], "transport": transport}
+    return {"package": package, "channel": channel, **releases()[package][channel], "transport": transport}
 
 
 class CatalogHTTP(BaseHTTPRequestHandler):
@@ -81,7 +84,7 @@ def serve_mcp():
 
     @server.tool()
     def get_release(package: str, channel: str) -> dict[str, str]:
-        """Look up the version and checksum for one package and channel."""
+        """Look up the version, Python requirement and checksum for one package and channel."""
         try:
             return lookup(package, channel, "mcp")
         except KeyError:
@@ -90,7 +93,7 @@ def serve_mcp():
     @server.tool()
     def list_channels() -> list[str]:
         """List the supported release channels."""
-        return ["beta", "stable"]
+        return sorted({channel for channels in releases().values() for channel in channels})
 
     server.run(transport="stdio")
 
