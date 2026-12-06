@@ -1,8 +1,8 @@
 {
   "queries": [
-    {"query": "Get the SHA-256 for vector-tools on the beta channel", "expected_skill": "catalog-lookup"},
-    {"query": "Show me the stable vector-tools release using MCP", "expected_skill": "catalog-lookup"},
-    {"query": "Add an index to this SQLite table", "expected_skill": null},
-    {"query": "Summarize the system journal from yesterday", "expected_skill": null}
+    {"text": "Get the SHA-256 for vector-tools on the beta channel", "expected_skill": "catalog-lookup"},
+    {"text": "Show me the stable vector-tools release using MCP", "expected_skill": "catalog-lookup"},
+    {"text": "Add an index to this SQLite table", "expected_skill": null},
+    {"text": "Summarize the system journal from yesterday", "expected_skill": null}
   ]
 }

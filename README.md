@@ -59,7 +59,7 @@ cd "$CONTENT"
 cd "$DOKIMI"
 "$DOKIMI_PY" cli.py repo report "$CONTENT/results/paired/catalog"
 "$DOKIMI_PY" cli.py repo compare "$CONTENT/results/paired/catalog" \
-  --baseline guidance:raw --treatment guidance:raw+skill:catalog-lookup
+  --baseline guidance:raw --arm guidance:raw+skill:catalog-lookup
 ```
 
 The default is one trial per task and arm with a batch cap of $2. Use `--reps`
