@@ -1,0 +1,8 @@
+{
+  "id": "cli-lookup",
+  "family": "integrate",
+  "base": "3a3c1037bf5c1b772b0d01b758e178ad8507d04f",
+  "prompt": "Find the stable release of vector-tools using the catalog CLI. Start with --help. Try the channel named missing once and recover from the error by querying stable. Print the successful JSON in the shell before saving it as result.json in the workspace root.",
+  "grader": "catalog-release",
+  "transport": "cli"
+}

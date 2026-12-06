@@ -1,0 +1,14 @@
+# Copyright (C) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+schema: repo_manifest.v1
+id: catalog-example
+eval_dir: .agent-eval
+guidance:
+  globs: [CLAUDE.md]
+image:
+  dockerfile: .agent-eval/Dockerfile
+  network: none
+entry_points:
+  grade: python3 {eval_dir}/grade.py grade {run_dir}
+  oracle: python3 {eval_dir}/grade.py oracle {run_dir}
+tasks: .agent-eval/tasks

@@ -1,0 +1,9 @@
+# Copyright (C) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+version = "1.0"
+
+[metadata]
+source = "catalog fixture"
+
+[agent]
+timeout_sec = 20

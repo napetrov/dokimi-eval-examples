@@ -1,0 +1,8 @@
+{
+  "id": "mcp-onboarding",
+  "family": "integrate",
+  "base": "23a44e963ff6d6dcef57e05935719399e39d0d32",
+  "prompt": "Find the stable release of vector-tools using a catalog MCP tool. Copy the returned release JSON object into result.json in the workspace root.",
+  "grader": "catalog-release",
+  "transport": "mcp"
+}

@@ -1,0 +1,6 @@
+{
+  "vector-tools": {
+    "stable": {"version": "2.7.3", "sha256": "28ce545d3f1680e7ab1aa89f60342879f4ceae80c5d3657c61c1a63cb3a8e3f6"},
+    "beta": {"version": "2.8.0b2", "sha256": "f0f95ec605d00d7d055bac63942c9bf30ab62268490dcfae95f2f4e95f754623"}
+  }
+}

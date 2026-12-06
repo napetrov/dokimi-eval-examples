@@ -1,0 +1,17 @@
+{
+  "skill_name": "catalog-lookup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I look up the beta release for vector-tools in the catalog CLI?",
+      "expected_output": "catalog release vector-tools --channel beta",
+      "expectations": ["Runs catalog release with the vector-tools package and explicit beta channel"]
+    },
+    {
+      "id": 2,
+      "prompt": "Which catalog MCP tool can give me the checksum of the stable vector-tools release, and what should I pass?",
+      "expected_output": "get_release with package vector-tools and channel stable",
+      "expectations": ["Names get_release", "Passes package vector-tools and channel stable explicitly"]
+    }
+  ]
+}
